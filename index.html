@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drachin VIP App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: #0f0f0f;
+            --card-bg: #1e1e1e;
+            --text-color: #ffffff;
+            --accent: #0088cc;
+            --gold: #ffd700;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding-bottom: 70px; /* Space for bottom nav */
+        }
+
+        /* Top Bar */
+        .top-bar {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            background: var(--bg-color);
+            z-index: 100;
+        }
+
+        /* Page Container */
+        .page { display: none; padding: 15px; animation: fadeIn 0.3s; }
+        .active-page { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- HOME PAGE --- */
+        .stats { font-size: 14px; color: #aaa; margin-bottom: 15px; }
+        .search-box {
+            width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #333;
+            background: #222; color: white; margin-bottom: 15px; box-sizing: border-box;
+        }
+        .filter-row { display: flex; gap: 10px; margin-bottom: 15px; overflow-x: auto; padding-bottom: 5px; }
+        .filter-btn { background: #333; padding: 6px 12px; border-radius: 20px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+        
+        .film-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .film-card { background: var(--card-bg); border-radius: 10px; overflow: hidden; font-size: 13px; }
+        .film-img { width: 100%; height: 180px; background: #333; object-fit: cover; }
+        .film-info { padding: 8px; }
+
+        .pagination { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+        .page-num { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #333; border-radius: 5px; }
+
+        /* --- VIP PAGE --- */
+        .vip-container { display: flex; flex-direction: column; gap: 12px; }
+        .vip-card {
+            background: linear-gradient(135deg, #2c2c2c, #1a1a1a);
+            border: 1px solid #444; border-radius: 15px; padding: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .vip-card.best { border-color: var(--gold); position: relative; }
+        .vip-card.best::after { content: "Terlaris"; position: absolute; top: -10px; right: 10px; background: var(--gold); color: black; padding: 2px 8px; border-radius: 5px; font-size: 10px; font-weight: bold; }
+        .price { color: var(--gold); font-weight: bold; }
+        .buy-btn { background: var(--accent); color: white; border: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; }
+
+        /* --- PROFIL PAGE --- */
+        .profile-header { text-align: center; margin-bottom: 25px; }
+        .avatar { width: 80px; height: 80px; background: var(--accent); border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+        .info-group { background: var(--card-bg); border-radius: 10px; padding: 15px; margin-bottom: 10px; }
+        .info-label { color: #888; font-size: 12px; }
+
+        /* Bottom Nav */
+        .nav-bar {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: #151515; height: 60px; display: flex;
+            justify-content: space-around; align-items: center;
+            border-top: 1px solid #333;
+        }
+        .nav-item { text-align: center; color: #888; text-decoration: none; font-size: 12px; flex: 1; }
+        .nav-item.active { color: var(--accent); }
+        .nav-item i { display: block; font-size: 20px; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <h2 id="page-title">Katalog Drachin</h2>
+    </div>
+
+    <div id="home" class="page active-page">
+        <div class="stats">Total Film: <strong>1.452</strong></div>
+        <input type="text" class="search-box" placeholder="Cari judul drama...">
+        
+        <div class="filter-row">
+            <div class="filter-btn">Terbaru</div>
+            <div class="filter-btn">Terlama</div>
+            <div class="filter-btn">A-Z</div>
+            <div class="filter-btn">Populer</div>
+        </div>
+
+        <div class="film-list">
+            <div class="film-card">
+                <div class="film-img" style="background: url('https://image.tmdb.org/t/p/w500/89Mgst98Y6xeuYyvAsSOf6n7YzA.jpg') center/cover;"></div>
+                <div class="film-info">Hidden Love</div>
+            </div>
+            <div class="film-card">
+                <div class="film-img" style="background: url('https://image.tmdb.org/t/p/w500/u39S6on976p6pY65Z6v9Sbe9ptq.jpg') center/cover;"></div>
+                <div class="film-info">Amidst a Snowstorm</div>
+            </div>
+        </div>
+
+        <div class="pagination">
+            <div class="page-num" style="background: var(--accent);">1</div>
+            <div class="page-num">2</div>
+            <div class="page-num">3</div>
+            <div class="page-num">...</div>
+        </div>
+    </div>
+
+    <div id="vip" class="page">
+        <div class="vip-container">
+            <div class="vip-card">
+                <div><b>1 Hari</b><br><span class="price">Rp 3.000</span></div>
+                <button class="buy-btn" onclick="order('pay_3k')">Pilih</button>
+            </div>
+            <div class="vip-card">
+                <div><b>3 Hari</b><br><span class="price">Rp 7.000</span></div>
+                <button class="buy-btn" onclick="order('pay_7k')">Pilih</button>
+            </div>
+            <div class="vip-card best">
+                <div><b>7 Hari</b><br><span class="price">Rp 12.000</span></div>
+                <button class="buy-btn" onclick="order('pay_12k')">Pilih</button>
+            </div>
+            <div class="vip-card">
+                <div><b>15 Hari</b><br><span class="price">Rp 25.000</span></div>
+                <button class="buy-btn" onclick="order('pay_25k')">Pilih</button>
+            </div>
+            <div class="vip-card best">
+                <div><b>1 Bulan</b><br><span class="price">Rp 35.000</span></div>
+                <button class="buy-btn" onclick="order('pay_35k')">Pilih</button>
+            </div>
+            <div class="vip-card">
+                <div><b>3 Bulan</b><br><span class="price">Rp 100.000</span></div>
+                <button class="buy-btn" onclick="order('pay_100k')">Pilih</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="profil" class="page">
+        <div class="profile-header">
+            <div class="avatar" id="user-initial">U</div>
+            <h3 id="user-name">User Telegram</h3>
+        </div>
+
+        <div class="info-group">
+            <div class="info-label">User ID</div>
+            <div id="user-id">Loading...</div>
+        </div>
+        <div class="info-group">
+            <div class="info-label">Status Akun</div>
+            <div id="user-status" style="color: var(--gold); font-weight: bold;">Gratis</div>
+        </div>
+        <div class="info-group">
+            <div class="info-label">Bantuan</div>
+            <div>Hubungi: @isak_mar</div>
+        </div>
+    </div>
+
+    <nav class="nav-bar">
+        <a href="javascript:void(0)" class="nav-item active" onclick="switchPage('home', this)">
+            <i>🏠</i>Home
+        </a>
+        <a href="javascript:void(0)" class="nav-item" onclick="switchPage('vip', this)">
+            <i>💎</i>VIP
+        </a>
+        <a href="javascript:void(0)" class="nav-item" onclick="switchPage('profil', this)">
+            <i>👤</i>Profil
+        </a>
+    </nav>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        // Ambil data user dari Telegram
+        const user = tg.initDataUnsafe.user;
+        if (user) {
+            document.getElementById('user-name').innerText = user.first_name + (user.last_name ? ' ' + user.last_name : '');
+            document.getElementById('user-id').innerText = user.id;
+            document.getElementById('user-initial').innerText = user.first_name.charAt(0);
+        }
+
+        function switchPage(pageId, element) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            // Show selected
+            document.getElementById(pageId).classList.add('active-page');
+            
+            // Update Nav styling
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            element.classList.add('active');
+
+            // Update title
+            document.getElementById('page-title').innerText = pageId.charAt(0).toUpperCase() + pageId.slice(1);
+        }
+
+        function order(callbackData) {
+            tg.sendData(callbackData);
+            tg.close();
+        }
+    </script>
+</body>
+</html>
